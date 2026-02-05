@@ -1204,6 +1204,29 @@ class RayPPOTrainer:
         return old_log_prob, old_log_prob_mfu
 
     def _update_actor(self, batch: DataProto) -> DataProto:
+        import pickle
+        root_path = "/data/cjh/dataproto"
+        try:
+            # dp_rank = mpu.get_data_parallel_rank()
+            # pp_rank = mpu.get_pipeline_model_parallel_rank()
+            log_dir = os.path.join(root_path, "dataproto_logs")
+            log_dir_pkl = os.path.join(root_path, "dataproto_pkl")
+            os.makedirs(log_dir, exist_ok=True)
+            os.makedirs(log_dir_pkl, exist_ok=True)
+            
+            log_file_raw = os.path.join(log_dir, f"dataproto_in_ppo_trainer.txt")
+            with open(log_file_raw, 'a') as f:
+                f.write(str(batch))
+                f.write('\n\n')
+            
+            log_file_pkl = os.path.join(log_dir_pkl, f"dataproto_in_ppo_trainer.pkl")
+            with open(log_file_pkl, 'ab') as f:
+                pickle.dump(batch, f)
+                
+                # logger.info(f"DataProto raw saved to: {log_file_raw}")
+                # logger.info(f"DataProto pickle saved to: {log_file_pkl}")
+        except Exception as e:
+            print(f"Failed to save DataProto to file: {e}")
         rollout_config = self.config.actor_rollout_ref.rollout
         batch.meta_info["multi_turn"] = rollout_config.multi_turn.enable
         # TODO: Make "temperature" single source of truth from generation.
