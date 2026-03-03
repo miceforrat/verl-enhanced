@@ -403,7 +403,6 @@ class vLLMHttpServerBase:
             await self.run_headless(server_args)
 
     async def run_server(self, args: argparse.Namespace):
-        # args.enable_return_routed_experts = True
         engine_args = AsyncEngineArgs.from_cli_args(args)
         usage_context = UsageContext.OPENAI_API_SERVER
         vllm_config = engine_args.create_engine_config(usage_context=usage_context)
