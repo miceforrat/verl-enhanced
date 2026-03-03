@@ -764,7 +764,7 @@ class MegatronPPOActor(BasePPOActor):
             if self.config.use_dynamic_bsz:
                 max_token_len = self.config.ppo_max_token_len_per_gpu * self.config.megatron.context_parallel_size
             import pickle
-            root_path = "/data/cjh/dataproto"
+            root_path = "/data/USER_NAME/dataproto"
             try:
                 dp_rank = mpu.get_data_parallel_rank()
                 pp_rank = mpu.get_pipeline_model_parallel_rank()

@@ -1205,7 +1205,7 @@ class RayPPOTrainer:
 
     def _update_actor(self, batch: DataProto) -> DataProto:
         import pickle
-        root_path = "/data/cjh/dataproto"
+        root_path = "/data/USER_NAMEa/dataproto"
         try:
             # dp_rank = mpu.get_data_parallel_rank()
             # pp_rank = mpu.get_pipeline_model_parallel_rank()

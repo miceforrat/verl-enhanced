@@ -192,5 +192,5 @@ python3 -m verl.trainer.main_ppo --config-path=./config --config-name='ppo_megat
     trainer.save_freq=100 \
     trainer.total_epochs=2 \
     trainer.resume_mode=auto \
-    trainer.default_local_dir=/data/cjh/ckpts \
+    trainer.default_local_dir=/data/USER_NAME/ckpts \
     trainer.log_val_generations=10
